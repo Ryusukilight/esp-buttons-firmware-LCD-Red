@@ -55,27 +55,28 @@ If you prefer to download and flash the compiled `.bin` file directly, each bina
 ---
 
 ### 🔌 Hardware Pin Connections (TFT & Touch)
-This firmware is designed for the 2.8" TFT Touchscreen (XPT2046) and is pre-configured for the following pins in the code. **Please double-check your wiring against these pins before powering on.**
+This firmware is designed for the 2.8" TFT Touchscreen (XPT2046). **Please double-check your wiring against these pins before powering on.**
 
 **1. ESP32-C3 SuperMini**
-*   TFT SCK (Clock): **GPIO 18**
-*   TFT MOSI (Data): **GPIO 19**
-*   TFT MISO: **GPIO 23**
-*   TFT CS (Chip Select): **GPIO 21**
-*   Touch IRQ: **GPIO 36**
-*   VCC / GND: 3.3V & GND
+*   **SPI SCK (Clock):** GPIO 18
+*   **SPI MISO:** GPIO 19
+*   **SPI MOSI (Data):** GPIO 23
+*   **Touch CS (Chip Select):** GPIO 21
+*   **Touch IRQ:** GPIO 36
+*   **VCC / GND:** 3.3V & GND
+
+*(Note: The Display CS and DC pins are handled by the TFT_eSPI library. Ensure your User_Setup.h matches your wiring).*
 
 **2. ESP32 Wrover (30-Pin / 38-Pin)**
-*   *Note: The code uses the standard `TFT_eSPI` library configuration. Ensure your `User_Setup.h` in the Arduino IDE matches your exact wiring. The default pins for this build are:*
-*   TFT SCK (Clock): **GPIO 18**
-*   TFT MOSI (Data): **GPIO 19**
-*   TFT MISO: **GPIO 23**
-*   TFT CS (Chip Select): **GPIO 21**
-*   Touch IRQ: **GPIO 36**
-*   VCC / GND: 3.3V & GND
-*   *(If your Wrover board uses different pins, you must modify the `TFT_eSPI` `User_Setup.h` file and recompile the code).*
+*   *The code hardcodes the touch SPI bus to the same pins as the C3:*
+*   **SPI SCK (Clock):** GPIO 18
+*   **SPI MISO:** GPIO 19
+*   **SPI MOSI (Data):** GPIO 23
+*   **Touch CS (Chip Select):** GPIO 21
+*   **Touch IRQ:** GPIO 36
+*   **VCC / GND:** 3.3V & GND
 
----
+*Important: For the Wrover, the `TFT_eSPI` library's `User_Setup.h` file must be configured with the correct pins for your specific display (usually CS=15, DC=2, RST=4). If your display doesn't turn on, check your `User_Setup.h` and recompile.*
 
 ### 🔑 Activation & Registration
 1. Connect to the device's local Wi-Fi hotspot: `EBJRemote` (Password: `EBJ12345`).
