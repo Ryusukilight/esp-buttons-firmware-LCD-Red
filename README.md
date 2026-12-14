@@ -1,6 +1,17 @@
 **ESP Buttons – SongHub Karaoke Controller Firmware (LCD TFT Version v13.1)**
 Official compiled firmware for the ESP Buttons LCD TFT remote. This version is specifically designed for the 2.8" (240x320) TFT Touchscreen display and is compatible with both **ESP32-C3** and **ESP32 Wrover (30/38 Pins)**.
 
+---
+
+### 🚀 Getting Started
+
+**1. Prepare Your Song List (XLS to TSV)**
+Before flashing, you need your songs in a `.tsv` format. Use our web-based converter to turn your `songhub_prebuilt_songlist.xls` file into a `songs.tsv` file.
+👉 **[Click here for the Web-Based XLS to TSV Converter](https://ryusukilight.github.io/esp-buttons-firmware-LCD-Red/XLS_to_TSV_for_touch_Type.html)**
+
+**2. Flash the Firmware**
+Use the One-Click Web Flasher below to install the firmware on your board.
+
 **[Click here to use the One-Click Web Flasher](https://ryusukilight.github.io/esp-buttons-firmware-LCD-Red/flash.html)**
 
 ---
