@@ -7,7 +7,7 @@ Official compiled firmware for the ESP Buttons LCD TFT remote. This version is s
 
 **1. Prepare Your Song List (XLS to TSV)**
 Before flashing, you need your songs in a `.tsv` format. Use our web-based converter to turn your `songhub_prebuilt_songlist.xls` file into a `songs.tsv` file.
-👉 **[Click here for the Web-Based XLS to TSV Converter](https://ryusukilight.github.io/esp-buttons-firmware-LCD-Red/XLS_to_TSV_for_touch_Type.html)**
+👉 **[Click here for the Web-Based XLS to TSV Converter][(https://ryusukilight.github.io/esp-buttons-firmware-LCD-Red/XLS_to_TSV_for_touch_Type.html)](https://github.com/Ryusukilight/esp-buttons-firmware-LCD-Red/blob/main/XLS_to_TSV_for_touch_Type.html)**
 
 **2. Flash the Firmware**
 Use the One-Click Web Flasher below to install the firmware on your board.
