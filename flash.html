@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP Buttons LCD Web Flasher</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 16px; color: #333; text-align: center; }
+    .container { padding: 20px; border: 1px solid #ccc; border-radius: 8px; background: #f9f9f9; }
+    .warning { color: #d32f2f; font-weight: bold; margin-bottom: 20px; font-size: 14px; }
+    button { background: #2196F3; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #1976D2; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ESP Buttons LCD Web Flasher (v13.1)</h1>
+    <p class="warning">⚠️ IMPORTANT: Ensure no other programs (like Arduino IDE) are using the COM port before flashing.</p>
+    <p>Plug in your ESP32-C3 or ESP32 Wrover (30/38 pins) via USB, open Chrome or Edge, and click below.</p>
+    
+    <esp-web-install-button id="flasher">
+      <button slot="activate">CONNECT &amp; INSTALL</button>
+    </esp-web-install-button>
+  </div>
+
+  <script>
+    // Dynamic Manifest Generation
+    const manifestData = {
+      "name": "ESP Buttons LCD",
+      "version": "13.1",
+      "builds": [
+        {
+          "chipFamily": "ESP32-C3",
+          "parts": [{ "path": "ESP32_C3_LCD.bin", "offset": 0 }]
+        },
+        {
+          "chipFamily": "ESP32",
+          "parts": [{ "path": "ESP32_Wrover_LCD.bin", "offset": 0 }]
+        }
+      ]
+    };
+
+    const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+    const manifestUrl = URL.createObjectURL(blob);
+    document.getElementById('flasher').setAttribute('manifest', manifestUrl);
+  </script>
+</body>
+</html>
